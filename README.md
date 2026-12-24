@@ -1,8 +1,28 @@
 # Odonto3D 0.5 — DICOM, lâminas e IA local
 
+**[Abrir em português](https://mborille.github.io/odonto3d/)** · **[Open in English](https://mborille.github.io/odonto3d/en/)** · [Página do projeto](https://www.sorridere.net/odonto3d/)
+
 Versão arquivada e citável: **[DOI 10.6084/m9.figshare.34701651](https://doi.org/10.6084/m9.figshare.34701651)**.
 
-Para usar a identificação automática, abra **Abrir Odonto3D com IA.command**. Mantenha o serviço aberto e use a janela em **http://127.0.0.1:8766/**. A instalação já foi preparada neste computador. O instalador de IA desta versão foi preparado para macOS Apple Silicon e Python 3.11/3.12. Em outro Mac compatível, o primeiro uso baixa as bibliotecas Python e o modelo público de cerca de 230 MB; é necessário Python 3.11/3.12, espaço em disco e internet nessa etapa. A inferência usa a CPU e pode levar vários minutos.
+## In English
+
+Odonto3D is a free, open source viewer for dental cone beam CT (CBCT). It runs in the browser and shows synchronized axial, coronal and sagittal slices with a 3D volume.
+
+**Use it:** open the [English version](https://mborille.github.io/odonto3d/en/), choose **Import DICOM**, then **ZIP file**, **DICOM folder** or **Files**, and pick the series. There is nothing to install and the scan is not uploaded. To work offline, download `Odonto3D.html` from this repository and open it in Chrome or Edge (interface in Portuguese). The 3D view needs WebGL 2.
+
+**What it reads:** aligned axial CT series with one image per file, uncompressed Little Endian or JPEG Lossless SV1, 8 or 16 bits. Multiframe, oblique series and other compressions are not supported yet. It can also rebuild an approximate volume from compatible PDF or JPG slice sheets; scale and geometry are estimated in that case, and measurements are disabled.
+
+**Optional local AI:** on Apple Silicon Macs with Python 3.11 or 3.12, `Abrir Odonto3D com IA.command` starts a service on your own computer that runs the public [DentalSegmentator](https://zenodo.org/records/10829675) model (CC BY 4.0) and colors five groups: maxilla/upper skull, mandible, upper teeth, lower teeth and mandibular canal. The first run downloads about 230 MB.
+
+**Limits:** this is a prototype for viewing and teaching. It is not a medical device and is not validated for diagnosis, clinical measurements, surgical planning or surgical guides. The AI colors are unreviewed suggestions.
+
+**Build from source:** Node.js 22 or later, then `cd odonto3d`, `pnpm install`, `node --test tests/*.test.mjs` and `node build.mjs`.
+
+**License and citation:** MIT. Borille MB. Odonto3D, version 0.5.0. figshare; 2026. https://doi.org/10.6084/m9.figshare.34701651
+
+## Em português
+
+Para usar a identificação automática, abra **Abrir Odonto3D com IA.command**. Mantenha o serviço aberto e use a janela em **http://127.0.0.1:8766/**. O instalador de IA desta versão foi preparado para macOS Apple Silicon e Python 3.11/3.12. Em outro Mac compatível, o primeiro uso baixa as bibliotecas Python e o modelo público de cerca de 230 MB; é necessário Python 3.11/3.12, espaço em disco e internet nessa etapa. A inferência usa a CPU e pode levar vários minutos.
 
 O arquivo **Odonto3D.html** também abre diretamente no Chrome/Edge, sem serviço: permite visualizar DICOM, reconstruir séries de lâminas em PDF/JPG e reabrir uma segmentação salva. A execução do modelo de IA continua restrita ao DICOM aberto pelo serviço local. O 3D requer WebGL 2.
 
