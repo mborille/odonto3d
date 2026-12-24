@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Odonto3D: free browser viewer for dental CBCT (DICOM)</title>
+<meta name="description" content="Open a dental CBCT in DICOM format in your browser: axial, coronal and sagittal slices plus a 3D volume. Free, open source, and the scan is not uploaded.">
+<link rel="canonical" href="https://mborille.github.io/odonto3d/en/">
+<link rel="alternate" hreflang="en" href="https://mborille.github.io/odonto3d/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://mborille.github.io/odonto3d/Odonto3D.html">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f6f8fa;color:#1c2a38;font:16px/1.6 system-ui,sans-serif}main{max-width:36rem;padding:2rem}h1{margin:0 0 .5rem;font-size:1.8rem}a{color:#0b6b5d}</style>
+</head>
+<body>
+<main>
+<h1>Odonto3D</h1>
+<p>A free, open source viewer for dental cone beam CT. It opens DICOM files in the browser, shows synchronized axial, coronal and sagittal slices with a 3D volume, and does not upload the scan.</p>
+<p><strong>Experimental prototype.</strong> It is not a medical device and is not validated for diagnosis, clinical measurements or surgical planning.</p>
+<p id="state" role="status">Loading the viewer (about 3 MB)…</p>
+<noscript><p>The viewer needs JavaScript and WebGL 2.</p></noscript>
+<p><a href="https://www.sorridere.net/odonto3d/#english">About, usage and limits</a> · <a href="https://github.com/mborille/odonto3d">Source code</a> · <a href="https://doi.org/10.6084/m9.figshare.34701651">DOI</a></p>
+</main>
+<script>
+// English interface for Odonto3D. It loads ../Odonto3D.html unchanged and translates what is shown on screen.
+function english() {
+  const map = new Map(`
+IMAGENS ODONTOLÓGICAS|DENTAL IMAGING
+Sobre|About
+Sobre o protótipo|About this prototype
+Importar lâminas|Import slice images
+Importar DICOM|Import DICOM
+ÁREA DE TRABALHO|WORKSPACE
+Área de trabalho|Workspace
+Visualizador|Viewer
+Lâminas PDF/JPG|PDF/JPG slices
+Imagem|Image
+Estruturas IA|AI structures
+Navegar|Navigate
+Medir*|Measure*
+Miras|Crosshairs
+Reposicionar|Reset view
+EXAME ATUAL|CURRENT STUDY
+Demonstração odontológica|Dental demonstration
+Arcada simplificada, gerada por computador.|Simplified, computer-generated dental arch.
+MODELO SINTÉTICO|SYNTHETIC MODEL
+SINTÉTICO|SYNTHETIC
+Matriz|Matrix
+Origem|Source
+Demonstração|Demonstration
+Voltar à demonstração|Back to the demonstration
+Ajustes da imagem|Image settings
+Ajustes de visualização|Display settings
+Contraste|Contrast
+Brilho|Brightness
+Ajustes do volume|Volume settings
+Limiar 3D|3D threshold
+Opacidade|Opacity
+Recorte axial|Axial clipping
+O limiar filtra intensidades. Não separa dentes ou tecidos automaticamente.|The threshold filters intensities. It does not separate teeth or tissues automatically.
+Cores por estrutura|Colors by structure
+IA LOCAL|LOCAL AI
+Verificando o serviço local…|Checking the local service…
+Para executar a IA, abra o aplicativo com o serviço local.|To run the AI, open the application with the local service.
+A IA volumétrica atual exige o DICOM original.|The current volumetric AI needs the original DICOM.
+Serviço local conectado · modelo indisponível.|Local service connected · model unavailable.
+IA pronta · importe um DICOM para identificar as estruturas.|AI ready · import a DICOM to identify the structures.
+IA pronta neste computador · processamento pela CPU.|AI ready on this computer · processing on the CPU.
+Abrir segmentação|Open segmentation
+Identificar estruturas|Identify structures
+Cancelar|Cancel
+Sugestões da IA · não revisadas|AI suggestions · not reviewed
+Sugestão da IA|AI suggestion
+Não identificado|Not identified
+IA · NÃO REVISADA|AI · NOT REVIEWED
+Só dentes|Teeth only
+Todas|All
+Salvar|Save
+Remover cores|Remove colors
+Cores nos cortes|Colors on slices
+Estruturas em 3D|Structures in 3D
+Volume original|Original volume
+Intensidade das cores|Color strength
+Maxila / crânio superior|Maxilla / upper skull
+Mandíbula|Mandible
+Dentes superiores|Upper teeth
+Dentes inferiores|Lower teeth
+Canal mandibular|Mandibular canal
+Estruturas reconhecidas e como usar|Recognized structures and how to use them
+O modelo identifica maxila/crânio superior, mandíbula, dentes superiores, dentes inferiores e canal mandibular. Dentes são identificados por arcada; coroa, raiz e canais radiculares não são separados. A camada do canal mandibular não representa uma identificação direta do nervo.|The model identifies the maxilla/upper skull, mandible, upper teeth, lower teeth and mandibular canal. Teeth are identified by arch; crown, root and root canals are not separated. The mandibular canal layer is not a direct identification of the nerve.
+Para executar a IA, abra|To run the AI, open
+e importe o DICOM na janela do serviço local. O processamento usa a CPU e pode levar vários minutos.|from the source code package and import the DICOM in the local service window. Processing uses the CPU and can take several minutes.
+Abrir serviço local|Open the local service
+Confira as marcações nos três planos. “Não identificado” não significa que a estrutura esteja ausente. As superfícies 3D são simplificadas para visualização. Os controles de limiar e opacidade ajustam o volume original.|Check the markings in all three planes. “Not identified” does not mean that the structure is absent. The 3D surfaces are simplified for display. The threshold and opacity controls adjust the original volume.
+Modelo:|Model:
+, CC BY 4.0. Processamento nnU-Net. Ainda sem validação clínica neste aplicativo.|, CC BY 4.0. nnU-Net processing. Not yet clinically validated in this application.
+Sessão local|Local session
+Arquivos apenas nesta sessão|Files in this session only
+Limpar sessão|Clear session
+Uso experimental.|Experimental use.
+Ainda não validado para diagnóstico, medidas clínicas ou planejamento cirúrgico.|Not yet validated for diagnosis, clinical measurements or surgical planning.
+Explorar exame|Explore the study
+Protótipo 0.5|Prototype 0.5
+Preparando a demonstração…|Preparing the demonstration…
+Demonstração sintética · importe um DICOM para explorar um exame real.|Synthetic demonstration · import a DICOM to explore a real study.
+Reconstrução 3D|3D reconstruction
+Reposicionar câmera|Reset the camera
+Arraste para girar|Drag to rotate
+role para aproximar|scroll to zoom
+Corte|Slice
+Sagital|Sagittal
+Direita / Esquerda|Right / Left
+Clique em um corte para sincronizar as miras.|Click on a slice to synchronize the crosshairs.
+Corte Axial; clique para posicionar a mira|Axial slice; click to place the crosshairs
+Corte Coronal; clique para posicionar a mira|Coronal slice; click to place the crosshairs
+Corte Sagital; clique para posicionar a mira|Sagittal slice; click to place the crosshairs
+* Experimental. Clique em dois pontos no mesmo corte.|* Experimental. Click on two points in the same slice.
+Selecione o segundo ponto no mesmo corte.|Select the second point in the same slice.
+Medidas desativadas: escala e geometria estimadas a partir das lâminas.|Measurements disabled: scale and geometry are estimated from the slice images.
+RECONSTRUÇÃO POR LÂMINAS|RECONSTRUCTION FROM SLICE IMAGES
+Reconstrução por lâminas|Reconstruction from slice images
+Reconstruir lâminas|Rebuild from slice images
+Reconstrução por lâminas PDF ou JPG|Reconstruction from PDF or JPG slices
+Transforme as pranchas em volume.|Turn the sheets into a volume.
+O Odonto3D extrai cortes transversais de PDFs compatíveis ou organiza imagens JPG e remonta um volume aproximado.|Odonto3D extracts cross-sectional slices from compatible PDFs, or sorts JPG images, and rebuilds an approximate volume.
+Selecionar PDF ou JPG|Select PDF or JPG
+Extração e reconstrução locais|Extracted and rebuilt locally
+Geometria estimada|Estimated geometry
+As lâminas já foram reformatadas e comprimidas. O resultado não substitui o DICOM para diagnóstico, medidas ou planejamento.|The slice images were already reformatted and compressed. The result does not replace the DICOM for diagnosis, measurements or planning.
+FONTE PROCESSADA|PROCESSED SOURCE
+As imagens foram ordenadas e remontadas em uma grade reformatada. A visualização 3D segue uma curva aproximada da arcada.|The images were sorted and rebuilt on a reformatted grid. The 3D view follows an approximate curve of the dental arch.
+Lâminas|Slices
+Numeração|Numbering
+Abrir reconstrução|Open the reconstruction
+Importar outra|Import another
+Remover|Remove
+Resultado aproximado|Approximate result
+A forma 3D é derivada dos cortes exportados, sem recuperar a matriz, a orientação e as intensidades originais da tomografia.|The 3D shape is derived from the exported slices. It does not recover the original matrix, orientation or intensities of the scan.
+Volume derivado de imagens reformatadas; geometria aproximada.|Volume derived from reformatted images; approximate geometry.
+LÂMINAS REFORMATADAS|REFORMATTED SLICES
+LÂMINAS · ESTIMADO|SLICES · ESTIMATED
+LÂMINAS · GEOMETRIA ESTIMADA|SLICES · ESTIMATED GEOMETRY
+Mapa axial reformatado|Reformatted axial map
+Lâminas empilhadas|Stacked slices
+Lâmina transversal|Cross-sectional slice
+Vestibular / Lingual|Buccal / Lingual
+Sequência da arcada|Sequence along the arch
+Volume desenrolado|Unrolled volume
+Lâminas removidas da sessão.|Slice images removed from the session.
+Imagens em perspectiva|Images in perspective
+Processamento local|Processed locally
+IMPORTAR EXAME|IMPORT A STUDY
+Um novo ponto de vista.|A new point of view.
+Abra o ZIP recebido da clínica ou selecione os arquivos DICOM do seu computador.|Open the ZIP you received from the imaging clinic or select the DICOM files on your computer.
+Arquivo ZIP|ZIP file
+Exame compactado|Compressed study
+Pasta DICOM|DICOM folder
+Todos os cortes|All slices
+Arquivos|Files
+Selecionar os cortes|Select the slices
+Compatibilidade inicial: CT axial alinhada, uma imagem por arquivo, Little Endian sem compressão ou JPEG Lossless SV1, 8 ou 16 bits. Até cerca de 134 milhões de voxels em 16 bits. Séries oblíquas e multiframe ainda não são suportados.|Initial compatibility: aligned axial CT, one image per file, uncompressed Little Endian or JPEG Lossless SV1, 8 or 16 bits. Up to about 134 million voxels at 16 bits. Oblique and multiframe series are not supported yet.
+Seu exame permanece no computador.|Your study stays on your computer.
+A IA usa um serviço local e arquivos temporários no computador.|The AI uses a local service and temporary files on the computer.
+SÉRIES ENCONTRADAS|SERIES FOUND
+Escolha a série.|Choose a series.
+Selecione o volume que deseja explorar.|Select the volume you want to explore.
+SOBRE O ODONTO3D|ABOUT ODONTO3D
+Uma base para a odontologia.|A starting point for dentistry.
+Explore volumes DICOM com cortes sincronizados e reconstrução 3D. Quando o DICOM não estiver disponível, importe pranchas PDF ou JPG para criar uma reconstrução reformatada aproximada.|Explore DICOM volumes with synchronized slices and 3D reconstruction. When the DICOM is not available, import PDF or JPG sheets to create an approximate, reformatted reconstruction.
+Em PDFs compatíveis, o aplicativo extrai as imagens incorporadas, identifica a sequência numérica e remonta os cortes. Em JPG, aceita lâminas individuais e pranchas semelhantes ao formato testado. Escala, trajetória e geometria são estimadas; medidas ficam desativadas.|In compatible PDFs, the application extracts the embedded images, identifies the numeric sequence and rebuilds the slices. In JPG, it accepts single slices and sheets similar to the tested format. Scale, path and geometry are estimated; measurements are disabled.
+Identificação automática local|Local automatic identification
+Com o serviço de IA, o DentalSegmentator sugere cinco grupos no DICOM: maxila/crânio superior, mandíbula, dentes superiores, dentes inferiores e canal mandibular. O modelo volumétrico atual não é executado sobre reconstruções de PDF/JPG.|With the AI service, DentalSegmentator suggests five groups in the DICOM: maxilla/upper skull, mandible, upper teeth, lower teeth and mandibular canal. The current volumetric model does not run on PDF/JPG reconstructions.
+O que esta versão ainda não faz|What this version does not do yet
+Separar cada dente individualmente, coroa, raiz ou canais radiculares.|Separate individual teeth, crown, root or root canals.
+Restaurar do PDF/JPG os voxels, intensidades e geometria originais do tomógrafo.|Restore the scanner's original voxels, intensities and geometry from PDF/JPG.
+Posicionar implantes, avaliar distâncias de segurança ou fabricar guias cirúrgicos.|Place implants, assess safety distances or make surgical guides.
+Emitir diagnóstico ou interpretar laudos.|Make a diagnosis or interpret reports.
+Como usar|How to use
+Role sobre um corte para mudar de fatia. Clique para posicionar as miras. No 3D, arraste para girar e role para aproximar. A régua experimental fica disponível apenas para DICOM.|Scroll over a view to change slices. Click to place the crosshairs. In 3D, drag to rotate and scroll to zoom. The experimental ruler is available for DICOM only.
+* Medidas experimentais no DICOM:|* Experimental measurements on DICOM:
+calculadas com o espaçamento informado no exame. Precisam de validação externa antes de qualquer decisão clínica.|calculated from the spacing stated in the study. They need external validation before any clinical decision.
+A demonstração é um modelo geométrico simplificado, sem fidelidade anatômica clínica. Nenhum dado de paciente está incluído.|The demonstration is a simplified geometric model without clinical anatomical fidelity. No patient data is included.
+Base técnica:|Built with:
+e|and
+Fechar|Close
+Fechar controles|Close the controls
+Abrir controles|Open the controls
+Controles|Controls
+Controles do exame|Study controls
+Ferramentas|Tools
+Largura da janela de intensidades|Intensity window width
+Centro da janela de intensidades|Intensity window center
+Visualização do exame|Study view
+Série importada localmente. Intensidades sem calibração de densidade óssea.|Series imported locally. Intensities are not calibrated for bone density.
+DICOM IMPORTADO|IMPORTED DICOM
+Arquivo local|Local file
+Tomografia importada|Imported CT scan
+Série de tomografia|CT series
+JPG em pranchas|JPG sheets
+JPG individuais|Single JPGs
+Não foi possível concluir a operação.|The operation could not be completed.
+Montando o volume e verificando a geometria…|Building the volume and checking the geometry…
+Lendo DICOM no computador…|Reading DICOM on this computer…
+Procurando e ordenando as lâminas…|Finding and sorting the slices…
+Sessão limpa. Apenas a demonstração sintética está carregada.|Session cleared. Only the synthetic demonstration is loaded.
+Processando…|Processing…
+Segmentação automática concluída. As cores são sugestões da IA e precisam de revisão.|Automatic segmentation finished. The colors are AI suggestions and need review.
+Conferindo a segmentação com o exame aberto…|Checking the segmentation against the open study…
+Segmentação carregada e vinculada ao exame. Sugestões da IA ainda não revisadas.|Segmentation loaded and linked to the study. AI suggestions not reviewed yet.
+Cores removidas. O volume DICOM permanece aberto.|Colors removed. The DICOM volume stays open.
+Abra o DICOM correspondente antes da segmentação.|Open the matching DICOM before the segmentation.
+Limite do arquivo de segmentação: 192 MB.|Segmentation file limit: 192 MB.
+Arquivo de segmentação inválido ou muito grande.|Invalid or oversized segmentation file.
+Formato de segmentação não reconhecido.|Segmentation format not recognized.
+Cabeçalho de segmentação inválido.|Invalid segmentation header.
+Cabeçalho de segmentação corrompido.|Corrupted segmentation header.
+Versão ou modelo de segmentação incompatível.|Incompatible segmentation version or model.
+Esta segmentação não pertence ao volume aberto. Importe o DICOM correspondente.|This segmentation does not belong to the open volume. Import the matching DICOM.
+Mapa de estruturas incompleto ou incompatível.|Incomplete or incompatible structure map.
+A integridade da segmentação não confere.|The segmentation failed the integrity check.
+A segmentação contém classes desconhecidas.|The segmentation contains unknown classes.
+Contagem de estruturas inconsistente.|Inconsistent structure count.
+Ajustes de cor inválidos.|Invalid color settings.
+Cor inválida.|Invalid color.
+Superfícies de segmentação inválidas.|Invalid segmentation surfaces.
+Dimensões de superfície inválidas.|Invalid surface dimensions.
+As superfícies excedem o limite de memória.|The surfaces exceed the memory limit.
+Superfície truncada.|Truncated surface.
+Coordenadas de superfície inválidas.|Invalid surface coordinates.
+Índices de superfície inválidos.|Invalid surface indices.
+Tamanho do arquivo de segmentação inconsistente.|Inconsistent segmentation file size.
+A visualização 3D precisa de WebGL 2. Os cortes 2D continuam disponíveis.|The 3D view needs WebGL 2. The 2D slices are still available.
+Imagem incorporada sem pixels acessíveis.|Embedded image without readable pixels.
+Formato de imagem incorporada não suportado.|Embedded image format not supported.
+Tempo excedido ao extrair uma lâmina do PDF.|Timed out while extracting a slice from the PDF.
+Limite do PDF: 100 MB.|PDF limit: 100 MB.
+O navegador não conseguiu iniciar o leitor PDF.|The browser could not start the PDF reader.
+Tempo excedido ao iniciar o leitor PDF.|Timed out while starting the PDF reader.
+PDF protegido por senha.|Password-protected PDF.
+Tempo excedido ao abrir o PDF.|Timed out while opening the PDF.
+Não encontrei uma sequência repetida de lâminas transversais neste PDF.|No repeated sequence of cross-sectional slices was found in this PDF.
+As imagens foram encontradas, mas não puderam ser extraídas em sequência.|The images were found but could not be extracted in sequence.
+Selecione ao menos três lâminas JPG ou uma prancha compatível.|Select at least three JPG slices or one compatible sheet.
+Selecione um PDF ou imagens JPG.|Select a PDF or JPG images.
+Selecione um PDF por vez, sem misturar com imagens JPG.|Select one PDF at a time, without mixing in JPG images.
+Esta opção aceita PDF, JPG e JPEG.|This option accepts PDF, JPG and JPEG.
+Sequência de lâminas inválida.|Invalid slice sequence.
+Selecione um ZIP por vez, sem misturar com outros arquivos.|Select one ZIP at a time, without mixing in other files.
+Metadados geométricos ausentes ou inválidos.|Missing or invalid geometry metadata.
+Arquivo sem identificação de série DICOM.|File without a DICOM series identifier.
+Compressão ou codificação ainda não suportada. Exporte DICOM sem compressão, Little Endian.|Compression or encoding not supported yet. Export uncompressed, Little Endian DICOM.
+Esta versão aceita séries de tomografia com modalidade CT.|This version accepts scan series with the CT modality.
+DICOM multiframe ainda não suportado. Exporte uma imagem por arquivo.|Multiframe DICOM not supported yet. Export one image per file.
+Orientação anatômica não suportada.|Anatomical orientation not supported.
+Imagens com histórico de compressão com perdas não são aceitas.|Images with a history of lossy compression are not accepted.
+A série deve ser monocromática MONOCHROME2.|The series must be MONOCHROME2.
+Formato dos valores de pixel não suportado.|Pixel value format not supported.
+Dimensões da imagem inválidas.|Invalid image dimensions.
+Espaçamento de pixel inválido.|Invalid pixel spacing.
+Série oblíqua ou não axial. Esta versão exige cortes axiais alinhados aos eixos do paciente.|Oblique or non-axial series. This version needs axial slices aligned with the patient axes.
+Identificadores de estudo, referencial ou imagem ausentes.|Missing study, frame of reference or image identifiers.
+Transformação de intensidade inválida.|Invalid intensity transform.
+Modality LUT ainda não suportada.|Modality LUT not supported yet.
+Dados de pixel ausentes ou incompletos.|Missing or incomplete pixel data.
+Selecione até 3.000 arquivos por vez.|Select up to 3,000 files at a time.
+Limite desta versão: 1 GB de arquivos por importação.|Limit in this version: 1 GB of files per import.
+Há um arquivo .dcm sem cabeçalho Part 10 válido. Importação interrompida.|One .dcm file has no valid Part 10 header. Import stopped.
+Um arquivo DICOM não pôde ser lido. Importação interrompida para evitar uma série incompleta.|One DICOM file could not be read. Import stopped to avoid an incomplete series.
+Nenhuma série DICOM Part 10 encontrada. Selecione a pasta original do exame, não fotos ou PDF.|No DICOM Part 10 series found. Select the original study folder, not photos or a PDF.
+São necessários pelo menos dois cortes para reconstruir o volume.|At least two slices are needed to rebuild the volume.
+Volume excede o limite de memória desta versão.|The volume exceeds the memory limit of this version.
+A série contém geometria ou identificadores inconsistentes.|The series contains inconsistent geometry or identifiers.
+Cortes deslocados entre si. Reamostragem ainda não suportada.|Slices are shifted relative to each other. Resampling is not supported yet.
+Há imagens duplicadas na seleção.|There are duplicate images in the selection.
+Cortes sobrepostos ou posição de corte inválida.|Overlapping slices or invalid slice position.
+Espaçamento irregular: pode haver cortes ausentes ou repetidos.|Irregular spacing: slices may be missing or repeated.
+Intensidades fora do intervalo suportado.|Intensities outside the supported range.
+O volume não contém contraste de intensidade.|The volume has no intensity contrast.
+ZIP inválido ou acima de 1 GB.|Invalid ZIP or larger than 1 GB.
+ZIP incompleto ou inválido.|Incomplete or invalid ZIP.
+ZIP64 ou ZIP dividido em partes ainda não é suportado.|ZIP64 and split ZIP files are not supported yet.
+Diretório ZIP inválido ou com arquivos demais.|Invalid ZIP directory or too many files.
+Diretório ZIP corrompido.|Corrupted ZIP directory.
+Entrada ZIP inválida.|Invalid ZIP entry.
+ZIP com caminho inválido ou entradas duplicadas.|ZIP with an invalid path or duplicate entries.
+ZIP protegido por senha não é suportado.|Password-protected ZIP files are not supported.
+Compressão ou tamanho de entrada ZIP não suportado.|ZIP entry compression or size not supported.
+ZIP excede 1 GB descompactado ou 3.000 arquivos DICOM.|The ZIP exceeds 1 GB uncompressed or 3,000 DICOM files.
+Cabeçalho de arquivo ZIP inconsistente.|Inconsistent ZIP file header.
+Arquivo ZIP truncado ou com nomes inconsistentes.|Truncated ZIP file or inconsistent names.
+Tamanho do diretório ZIP inconsistente.|Inconsistent ZIP directory size.
+Nenhum arquivo DICOM encontrado no ZIP.|No DICOM file found in the ZIP.
+Limite de ZIP: 1 GB.|ZIP limit: 1 GB.
+Falha ao descompactar um arquivo DICOM do ZIP.|Failed to unpack a DICOM file from the ZIP.
+ZIP corrompido: a integridade de um arquivo DICOM não confere.|Corrupted ZIP: a DICOM file failed the integrity check.
+JPEG DICOM sem encapsulamento válido.|DICOM JPEG without valid encapsulation.
+Fragmentos JPEG incompletos.|Incomplete JPEG fragments.
+Tabela de quadros JPEG inválida.|Invalid JPEG frame table.
+Deslocamento do primeiro quadro JPEG inválido.|Invalid offset of the first JPEG frame.
+Delimitador JPEG inválido.|Invalid JPEG delimiter.
+Fragmento JPEG inválido ou truncado.|Invalid or truncated JPEG fragment.
+Quadro JPEG excede o limite de memória.|JPEG frame exceeds the memory limit.
+Quadro JPEG vazio.|Empty JPEG frame.
+Assinatura JPEG inválida.|Invalid JPEG signature.
+Quadro JPEG incompleto.|Incomplete JPEG frame.
+Marcador JPEG inválido.|Invalid JPEG marker.
+Cabeçalho JPEG truncado.|Truncated JPEG header.
+Cabeçalho JPEG Lossless inválido.|Invalid JPEG Lossless header.
+Geometria ou precisão JPEG incompatível com o DICOM.|JPEG geometry or precision does not match the DICOM.
+O quadro não usa JPEG Lossless suportado.|The frame does not use a supported JPEG Lossless process.
+JPEG Lossless com predição não suportada.|JPEG Lossless with an unsupported predictor.
+Cabeçalho JPEG Lossless ausente.|Missing JPEG Lossless header.
+Falha na descompressão JPEG sem perda.|Lossless JPEG decompression failed.
+Dimensões do quadro JPEG decodificado são inconsistentes.|Inconsistent dimensions in the decoded JPEG frame.
+`.trim().split('\n').map(line => line.split('|')));
+  const patterns = [
+    [/^Medida experimental: (\S+) mm\. Confira em um visualizador validado\.$/, 'Experimental measurement: $1 mm. Check it in a validated viewer.'],
+    [/^Lâmina (.+) · (\d+) \/ (\d+)$/, 'Slice $1 · $2 / $3'],
+    [/^Grade reformatada · (\d+) lâminas · escala aproximada$/, 'Reformatted grid · $1 slices · approximate scale'],
+    [/^Posição LPS \(mm\) · (.*)$/, 'LPS position (mm) · $1'],
+    [/^Descomprimindo e montando corte (\d+) de (\d+)…$/, 'Decompressing and building slice $1 of $2…'],
+    [/^DICOM carregado · (\d+) cortes\.$/, 'DICOM loaded · $1 slices.'],
+    [/^Extraindo DICOM (\d+) de (\d+) do ZIP…$/, 'Extracting DICOM $1 of $2 from the ZIP…'],
+    [/^Lendo arquivo (\d+) de (\d+)…$/, 'Reading file $1 of $2…'],
+    [/^Série (\d+) · (\d+) cortes$/, 'Series $1 · $2 slices'],
+    [/^(CT · .+ · )JPEG sem perda$/, '$1lossless JPEG'],
+    [/^(CT · .+ · )sem compressão$/, '$1uncompressed'],
+    [/^(\d+) série\(s\) encontrada\(s\)\.$/, '$1 series found.'],
+    [/^(\d+) série\(s\) encontrada\(s\)\. (\d+) arquivo\(s\) auxiliar\(es\) ignorado\(s\)\.$/, '$1 series found. $2 auxiliary file(s) skipped.'],
+    [/^Reconstrução aproximada concluída · (\d+) lâminas\. .+$/, 'Approximate reconstruction finished · $1 slices. Measurements and geometry are not equivalent to the DICOM.'],
+    [/^Analisando página (\d+) de (\d+)…$/, 'Analyzing page $1 of $2…'],
+    [/^Extraindo lâminas da página (\d+) de (\d+)…$/, 'Extracting slices from page $1 of $2…'],
+    [/^Lendo imagem (\d+) de (\d+)…$/, 'Reading image $1 of $2…'],
+    [/^Foram encontradas (\d+) imagens; o limite desta versão é (\d+)\.$/, '$1 images were found; the limit in this version is $2.'],
+    [/^O limite desta versão é (\d+) imagens\.$/, 'The limit in this version is $1 images.'],
+    [/^Não foi possível ler a imagem (.*)$/, 'Could not read the image $1'],
+    [/^Recurso PDF não disponível nesta versão: (.*)$/, 'PDF resource not available in this version: $1'],
+    [/^Cor de (.+)$/, (_, name) => 'Color of ' + text(name)],
+    [/^Mostrar (.+)$/, (_, name) => 'Show ' + text(name)],
+    [/^(.+) Cores disponíveis nos cortes; superfícies 3D indisponíveis: (.*)$/, (_, a, b) => text(a) + ' Colors available on slices; 3D surfaces unavailable: ' + text(b)]
+  ];
+  function text(value) {
+    const key = value.replace(/\s+/g, ' ').trim();
+    if (!key) return value;
+    let out = map.get(key);
+    if (out === undefined) {
+      const hit = patterns.find(([test]) => test.test(key));
+      if (!hit) return value;
+      out = key.replace(hit[0], hit[1]);
+    }
+    return value.match(/^\s*/)[0] + out + value.match(/\s*$/)[0];
+  }
+  const attributes = ['title', 'aria-label', 'aria-description'];
+  const leaf = node => {
+    if (/^(SCRIPT|STYLE)$/.test(node.parentNode?.nodeName)) return;
+    const out = text(node.nodeValue);
+    if (out !== node.nodeValue) node.nodeValue = out;
+  };
+  const attribute = (element, name) => {
+    const value = element.getAttribute(name), out = value && text(value);
+    if (out && out !== value) element.setAttribute(name, out);
+  };
+  const walk = root => {
+    if (root.nodeType === 3) return leaf(root);
+    if (root.nodeType !== 1) return;
+    for (const element of [root, ...root.querySelectorAll('*')]) {
+      attributes.forEach(name => attribute(element, name));
+      for (const child of element.childNodes) if (child.nodeType === 3) leaf(child);
+    }
+  };
+  new MutationObserver(records => {
+    for (const record of records) {
+      if (record.type === 'characterData') leaf(record.target);
+      else if (record.type === 'attributes') attribute(record.target, record.attributeName);
+      else record.addedNodes.forEach(walk);
+    }
+  }).observe(document, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: attributes});
+
+  // Numbers in English format.
+  const format = Number.prototype.toLocaleString;
+  Number.prototype.toLocaleString = function (locale, options) { return format.call(this, locale === 'pt-BR' ? 'en-US' : locale, options); };
+
+  // Labels drawn on the slices. D (direita) is the patient's right, E (esquerda) is the patient's left.
+  const sides = {D: 'R', E: 'L'}, draw = CanvasRenderingContext2D.prototype.fillText;
+  CanvasRenderingContext2D.prototype.fillText = function (value, ...rest) {
+    if (this.canvas.classList.contains('slice')) value = sides[value] || text(String(value));
+    return draw.call(this, value, ...rest);
+  };
+
+  addEventListener('DOMContentLoaded', () => {
+    const link = document.createElement('a');
+    link.href = 'https://www.sorridere.net/odonto3d/#english';
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = 'About, usage and limits';
+    link.style.color = 'inherit';
+    document.querySelector('footer')?.firstElementChild.append(' · ', link);
+  });
+}
+fetch('../Odonto3D.html').then(response => {
+  if (!response.ok) throw new Error(response.status);
+  return response.text();
+}).then(html => {
+  const page = html.replace('<html lang="pt-BR">', '<html lang="en">')
+    .replace(/<title>[^<]*<\/title>/, () => '<title>' + document.title + '</title><script>(' + english + ')()<\/script>');
+  document.open();
+  document.write(page);
+  document.close();
+}).catch(() => {
+  document.getElementById('state').innerHTML = 'The viewer could not be loaded. Check your connection and reload the page, or open the <a href="../Odonto3D.html">original version, in Portuguese</a>.';
+});
+</script>
+</body>
+</html>
