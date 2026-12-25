@@ -14,11 +14,19 @@ Odonto3D is a free, open source viewer for dental cone beam CT (CBCT). It runs i
 
 **Optional local AI:** on Apple Silicon Macs with Python 3.11 or 3.12, `Abrir Odonto3D com IA.command` starts a service on your own computer that runs the public [DentalSegmentator](https://zenodo.org/records/10829675) model (CC BY 4.0) and colors five groups: maxilla/upper skull, mandible, upper teeth, lower teeth and mandibular canal. The first run downloads about 230 MB.
 
+**Open formats:** results of the local AI are saved in the documented `.odseg` format and can be converted to NRRD, OBJ and CSV with `tools/odseg_export.py`.
+
 **Limits:** this is a prototype for viewing and teaching. It is not a medical device and is not validated for diagnosis, clinical measurements, surgical planning or surgical guides. The AI colors are unreviewed suggestions.
 
 **Build from source:** Node.js 22 or later, then `cd odonto3d`, `pnpm install`, `node --test tests/*.test.mjs` and `node build.mjs`.
 
 **License and citation:** MIT. Borille MB. Odonto3D, version 0.5.0. figshare; 2026. https://doi.org/10.6084/m9.figshare.34701651
+
+**Documentation:** [user guide](docs/USER-GUIDE.md) · [developer guide](docs/DEVELOPER-GUIDE.md) · [privacy and legal notes](docs/PRIVACY.md) · [contributing](CONTRIBUTING.md) · [security](SECURITY.md) · [changelog](CHANGELOG.md)
+
+**Owner and maintainer:** Marcelo Barboza Borille, dentist in Porto Alegre, Brazil ([ORCID](https://orcid.org/0009-0000-5422-207X)). Project page: https://www.sorridere.net/odonto3d/#english
+
+**Why it is free:** opening a dental CBCT should not depend on the brand of the scanner, the operating system or a paid license. The project supports Sustainable Development Goals 3 (health) and 4 (education).
 
 ## Em português
 
