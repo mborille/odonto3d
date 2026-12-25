@@ -15,7 +15,7 @@ flowchart LR
   L --> M
   M --> S[slices.js<br>axial, coronal, sagittal]
   M --> V[volume.js<br>3D with VTK.js]
-  M -. optional, 127.0.0.1 only .-> I[ai/server.py and ai/infer.py<br>DentalSegmentator on the CPU]
+  M -.->|"optional, same computer only"| I["ai/server.py and ai/infer.py<br>DentalSegmentator on the CPU"]
   I --> G[segmentation.js<br>colors, surfaces, .odseg]
   G --> S
   G --> V
