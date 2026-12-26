@@ -4,6 +4,14 @@
 
 Versão arquivada e citável: **[DOI 10.6084/m9.figshare.34701651](https://doi.org/10.6084/m9.figshare.34701651)**.
 
+## Documentação técnica e citação / Technical documentation and citation
+
+- **Página oficial / Official project page:** [Acessar / Open](https://www.sorridere.net/odonto3d/)
+- **Preprint técnico / Technical preprint (Zenodo):** [DOI 10.5281/zenodo.25636732](https://doi.org/10.5281/zenodo.25636732)
+- **Software arquivado / Archived software (Figshare):** [DOI 10.6084/m9.figshare.34701651](https://doi.org/10.6084/m9.figshare.34701651)
+
+Use o DOI do software para citar o programa e o DOI do preprint para citar seu texto descritivo. O preprint está em acesso aberto (CC BY 4.0), não foi revisado por pares e não demonstra validação clínica.
+
 ## In English
 
 Odonto3D is a free, open source viewer for dental cone beam CT (CBCT). It runs in the browser and shows synchronized axial, coronal and sagittal slices with a 3D volume.
